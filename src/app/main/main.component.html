@@ -1,0 +1,49 @@
+
+<html>
+<meta name="viewport" content="width=device-width, initial-scale=1" class="bg1 inset-0" />
+<div class="h-screen bg1">
+    <div class="flex justify-center items-center w-screen bg1 ">
+        <div class="bg1 flex justify-center flex-col items-center bg-scroll inset-0">
+
+            <div class="bg2 w-350 h-15 my-2 rounded-md">
+                <input type="text" class="w-full h-full rounded-md b1" placeholder="Search" [(ngModel)]="inputSearch" (keydown.enter)='onSubmit()'>
+              <button class="bg2 w-50 h-50" (click)="onSubmit()"></button>
+            </div>
+
+            <div class="">
+                <img src="assets/Logo.png">
+            </div>
+
+
+            <div class="w-full flex flex-row items-center justify-center">
+                <button class="flex transition-all duration-300 transform my-10 hover:scale-105" (click)="goVideoPlayer(MovieList[1])">
+                    <div class="bg2 w-200 h-76 rounded-md mx-15 z-2 flex flex-row b1">
+                        <img class="w-50 h-75 rounded-md" src="{{newestMovie.primaryImage.url}}">
+                        <div class="flex flex-col my-5 mx-20">
+                            <p class="t1 bottom-0 z-3 my-3">{{newestMovie.primaryTitle}}</p>
+                            <p class="t2 z-3">{{newestMovie.plot}}</p>
+                            <p class="t3 my-35">{{newestMovie.genres}}</p>
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+            <div class="grid justify-evenly bg-scroll w-full auto-cols-fr grid-cols-5 bg1 inset-0">
+                <div *ngFor='let Movie of MovieList' class="flex flex-col p-3 items-center relative">
+                    <button class="rounded-md overflow-hidden relative mt-10 group flex flex-row" (click)="goVideoPlayer(Movie)">
+                        <img class="rounded-md" src="{{Movie.primaryImage.url}}" class="w-50 z-1 h-75 group">
+                        <div *ngIf='extendedInfo == false' class="opacity-0 group-hover:opacity-75 h-full bg-neutral-500 inset-x-0 bottom-0 z-10 absolute rounded-md transition-all duration-300 ease-in-out">
+                            <p class="text-gray-100 bottom-0">
+                                {{Movie.plot}}
+                                {{Movie.genres}}
+                            </p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</html>
+
+

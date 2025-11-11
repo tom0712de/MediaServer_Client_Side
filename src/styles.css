@@ -1,1 +1,45 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+.bg1{
+  background-color: oklch(15% 0.04 264);
+}
+.bg2{
+  background-color: oklch(25% 0.04 264);
+}
+.t1{
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 850;
+  color : oklch(95% 0.1 0);
+}
+.t2{
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 650;
+
+  color : oklch(90% 0.1 0);
+}
+.t3{
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 500;
+  color : oklch(85% 0.1 0);
+
+}
+.b1{
+  border-color:oklch(50% 0.04 264);
+  border-width: 2px;
+  border-style:solid;
+  box-sizing: border-box;
+}
+input[type=text]{
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 650;
+  font-size: large;
+
+  color : oklch(85% 0.1 0);
+  text-align:center;
+}
+::placeholder{
+
+  font-style: italic;
+  color : oklch(50% 0.1 0);
+  font-size:large;
+}
